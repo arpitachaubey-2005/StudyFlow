@@ -1,0 +1,115 @@
+body {
+  background: #e9dcff;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  padding: 40px;
+}
+
+.panel {
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 30px;
+  border-radius: 25px;
+  box-shadow: 0 20px 40px rgba(128, 90, 213, 0.15);
+}
+
+.panel h2 {
+  color: #7b4de2;
+  margin-bottom: 20px;
+}
+
+.subject-item {
+  background: linear-gradient(135deg, #8b5cf6, #a855f7);
+  color: white;
+  padding: 20px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+form input[type="text"] {
+  flex: 1;
+  padding: 12px;
+  border: 2px solid #d8b4fe;
+  border-radius: 10px;
+  font-size: 15px;
+}
+
+button {
+  background: #8b5cf6;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+button:hover {
+  background: #7c3aed;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background: #f8f5ff;
+  border-left: 5px solid #8b5cf6;
+  margin-bottom: 15px;
+  padding: 18px;
+  border-radius: 12px;
+}
+
+li p {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+li form {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 10px;
+}
+
+li input[type="text"] {
+  width: 180px;
+}
+
+hr {
+  border: none;
+  height: 1px;
+  background: #ddd;
+  margin: 25px 0;
+}
+
+.complete-btn {
+  background: #22c55e;
+}
+
+.complete-btn:hover {
+  background: #16a34a;
+}
+
+.delete-btn {
+  background: #ef4444;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+.completed{
+ text-decoration: line-through;
+}

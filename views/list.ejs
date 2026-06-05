@@ -1,0 +1,27 @@
+<html>
+    <body>
+    <head>
+        <link rel="stylesheet" href="/css/subjects.css">
+    </head>
+      <div class="panel">
+  <h2>Your Subjects</h2>
+  <div class="subject-list">
+    <% if (locals.subject) { %>
+      <% subject.forEach((s) => { %>
+        <ul>
+          <li>
+        <div class="subject-item">
+          <span><%= s.id %></span> <br>
+          <span><%= s.name %></span>
+          <a href="/subjects/<%= s.id %>">Open</a>
+        </div>
+        </li>
+        </ul>
+      <% }) %>
+    <% } else { %>
+      <p>No subjects added yet.</p>
+    <% } %>
+  </div>
+</div>
+ </body>
+</html>

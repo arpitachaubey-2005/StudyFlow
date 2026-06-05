@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>All Tasks</title>
+  <link rel="stylesheet" href="/css/tasks.css">
+</head>
+<body>
+
+<h1>All Subjects and Tasks</h1>
+
+<% let currentSubject = null; %>
+
+<% rows.forEach(row => { %>
+
+  <% if (currentSubject !== row.subject_id) { %>
+    <% currentSubject = row.subject_id; %>
+
+    <h2><%= row.subject_name %></h2>
+  <% } %>
+
+  <% if (row.task_id) { %>
+    <p>- <%= row.task_title %></p>
+  <% } else { %>
+    <p>No tasks added yet.</p>
+  <% } %>
+
+<% }) %>
+
+</body>
+</html>

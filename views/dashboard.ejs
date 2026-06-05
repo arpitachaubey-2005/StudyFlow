@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css" />
+</head>
+<body>
+
+  <div class="dashboard">
+
+    <aside class="sidebar">
+      <h2>StudyFlow</h2>
+
+      <nav>
+        <a href="/dashboard" class="active">Dashboard</a>
+        <a href="/subjects">Subjects</a>
+        <a href="/tasks">Tasks</a>
+        <a href="/logout">Logout</a>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Plan your studies and track your progress.</p>
+        </div>
+      </header>
+
+      <section class="cards">
+        <div class="card">
+          <h3>Total Subjects</h3>
+          <p><%=total%></p>
+        </div>
+        
+      </section>
+
+      <section class="content-grid">
+
+        <div class="panel">
+          <h2>Add Subject</h2>
+
+          <form action="/add-subject" method="POST">
+            <input 
+              type="text" 
+              name="subject" 
+              placeholder="Enter subject name" 
+              required
+            />
+            <button type="submit">Add Subject</button>
+          </form>
+        </div>
+
+
+      <div class="panel">
+  <h2>Your Subjects</h2>
+  <div class="subject-list">
+    <% if (locals.subject) { %>
+      <% subject.forEach((s) => { %>
+        <ul>
+          <li>
+        <div class="subject-item">
+          <span><%= s.id %></span> <br>
+          <span><%= s.name %></span>
+          <a href="/subjects/<%= s.id %>">Open</a>
+        </div>
+        </li>
+        </ul>
+      <% }) %>
+    <% } else { %>
+      <p>No subjects added yet.</p>
+    <% } %>
+  </div>
+</div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>

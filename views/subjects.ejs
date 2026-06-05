@@ -1,0 +1,72 @@
+     <html>
+      <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudyFlow Dashboard</title>
+  <link rel="stylesheet" href="/css/subjects.css" />
+</head>
+     <div class="panel">
+  <h2>Your Subjects</h2>
+  <div class="subject-list">
+        <div class="subject-item">
+          <span><%= name %></span>
+        </div>
+  </div>
+
+    <!-- Add Task Form -->
+  <form action="/subjects/<%=subid%>/tasks" method="POST"> 
+    <input type="text" name="task" placeholder="Enter task" required />
+    <button type="submit">Add Task</button>
+  </form>
+
+  <hr>
+
+<ul>
+  <% if(locals.tasks){ %>
+  <% tasks.forEach(task => { %>
+    <li>
+      <form action="/tasks/<%= task.id %>/complete" method="post">
+              <input
+    type="hidden"
+    name="subjectId"
+    value="<%= subid %>">
+<p class="<%= task.completed ? 'completed' : '' %>">
+  <%= task.title %>
+</p>
+   <button>
+        Complete
+      </button></form>
+      <!-- DELETE -->
+      <form action="/tasks/<%= task.id %>/delete" method="POST" style="display:inline">
+          <input
+    type="hidden"
+    name="subjectId"
+    value="<%= subid %>"
+  >
+        <button type="submit">DELETE</button>
+      </form>
+      <form action="/tasks/<%= task.id %>/update" method="POST">
+
+        <input
+    type="hidden"
+    name="subjectId"
+    value="<%= subid %>"
+  >
+    <input
+      type="text"
+      name="title"
+      value="<%= task.title %>"
+      required
+    />
+    <button type="submit">Update</button>
+  </form>
+  <br>
+
+    </li>
+  <% }) %>
+</ul>
+<% } else { %> 
+    <h1></h1>
+<% } %>
+</div>
+</html>
